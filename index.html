@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভবিবাহ — অলভিয়া ও সুদীপ্ত | Olivia &amp; Sudipta Wedding Invitation</title>
+  <meta name="description" content="Mr. Manas Roy & Mrs. Baisakhi Roy cordially invite you to the Wedding Ceremony of Olivia & Sudipta on Tuesday, 16th February 2027 (৩রা ফাল্গুন, ১৪৩৩) at Bheutia, Pursurah, Hooghly." />
+  <meta property="og:title" content="শুভবিবাহ — Olivia & Sudipta | Wedding Invitation" />
+  <meta property="og:description" content="Join us on Tuesday, 16th February 2027 (৩রা ফাল্গুন, ১৪৩৩) to bless Olivia & Sudipta." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Galada&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --crimson-dark: #38050d;
+      --crimson: #6d0e1d;
+      --crimson-mid: #8f1629;
+      --sindoor: #b82232;
+      --gold-dark: #986f1e;
+      --gold: #cf9f3a;
+      --gold-light: #f2d586;
+      --gold-pale: #fbf0cf;
+      --ivory: #fdf8ee;
+      --ivory-soft: #f7eedc;
+      --ink: #2a1013;
+      --ink-soft: #5c2e33;
+      --radius-lg: 20px;
+      --shadow-royal: 0 22px 55px rgba(25, 3, 7, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(207, 159, 58, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(184, 34, 50, 0.28), transparent 46%),
+        linear-gradient(165deg, #22050a 0%, #3d0912 45%, #1c0408 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+      max-width: 100%;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .bn {
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Nirmala UI', sans-serif;
+    }
+
+    .bn-display {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+    }
+
+    .bn-script {
+      font-family: 'Galada', 'Noto Serif Bengali', 'Nirmala UI', cursive;
+    }
+
+    /* Ambient Falling Petals Canvas */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* ============================================================
+       INTERACTIVE SEALED ENVELOPE OVERLAY
+       ============================================================ */
+    #envelopeOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(143, 22, 41, 0.92) 0%, rgba(44, 5, 11, 0.98) 70%, #1c0307 100%);
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+
+    #envelopeOverlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #envelopeOverlay.gone {
+      display: none !important;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      padding: 42px 28px 36px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #5d0b18 0%, #3a060e 100%);
+      border: 2px solid rgba(242, 213, 134, 0.55);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.72),
+        inset 0 0 0 8px rgba(242, 213, 134, 0.08),
+        inset 0 0 40px rgba(207, 159, 58, 0.14);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(242, 213, 134, 0.42);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .env-invocation {
+      font-family: 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+      margin-bottom: 10px;
+    }
+
+    .env-to {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11px;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: rgba(251, 240, 207, 0.78);
+      margin-bottom: 10px;
+    }
+
+    .env-couple-bn {
+      font-family: 'Galada', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 38px;
+      line-height: 1.25;
+      color: #fff6de;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.6);
+    }
+
+    .env-couple-en {
+      font-family: 'Great Vibes', 'Gabriola', cursive;
+      font-size: 32px;
+      color: var(--gold-light);
+      margin-top: 2px;
+      margin-bottom: 18px;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 35% 30%, #e6be60 0%, #c69128 55%, #8b5e10 100%);
+      color: #2f060c;
+      cursor: pointer;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        0 0 0 6px rgba(242, 213, 134, 0.16);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: sealPulse 2.4s infinite ease-in-out;
+      margin: 8px auto 16px;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.07);
+      box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.65),
+        0 0 0 10px rgba(242, 213, 134, 0.25);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 12px 30px rgba(0,0,0,0.55), 0 0 0 4px rgba(242,213,134,0.18); }
+      50% { box-shadow: 0 12px 30px rgba(0,0,0,0.55), 0 0 0 12px rgba(242,213,134,0.34); }
+    }
+
+    .wax-seal-bn {
+      font-family: 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .wax-seal-sub {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .env-hint {
+      font-size: 15px;
+      color: var(--gold-pale);
+      opacity: 0.9;
+    }
+
+    .env-date {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(242, 213, 134, 0.24);
+      font-size: 14px;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    /* ============================================================
+       FLOATING TOP CONTROL BAR
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 120;
+      max-width: 920px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(34, 5, 10, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(242, 213, 134, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      background: rgba(255, 248, 236, 0.08);
+      border: 1px solid rgba(242, 213, 134, 0.3);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .pill-switch button {
+      border: none;
+      background: transparent;
+      color: var(--gold-pale);
+      font-family: 'Noto Serif Bengali', 'Cormorant Garamond', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-switch button.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #2c060c;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(242, 213, 134, 0.35);
+      background: rgba(255, 248, 236, 0.08);
+      color: var(--gold-pale);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(207, 159, 58, 0.24);
+      border-color: var(--gold-light);
+    }
+
+    .icon-btn.playing {
+      background: rgba(207, 159, 58, 0.28);
+      border-color: var(--gold-light);
+      color: #fff6de;
+    }
+
+    /* ============================================================
+       MAIN INVITATION CONTAINER
+       ============================================================ */
+    .page-shell {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 22px 16px 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .hero-card,
+    .ivory-card,
+    .family-panel,
+    .event-tile,
+    .rsvp-form,
+    .wishes-wall,
+    .contact-footer {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       SECTION 1: HERO ROYAL CREST
+       ============================================================ */
+    .hero-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 52px 26px 46px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(168, 25, 46, 0.55) 0%, rgba(88, 10, 22, 0.94) 60%, #3b060e 100%);
+      border: 1.5px solid rgba(242, 213, 134, 0.52);
+      box-shadow: var(--shadow-royal);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(242, 213, 134, 0.36);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .mandala-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 520px;
+      height: 520px;
+      transform: translate(-50%, -50%);
+      opacity: 0.14;
+      pointer-events: none;
+      animation: slowSpin 55s linear infinite;
+    }
+
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-mantra {
+      font-family: 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .hero-shubho {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 18px;
+      border-top: 1px solid rgba(242, 213, 134, 0.4);
+      border-bottom: 1px solid rgba(242, 213, 134, 0.4);
+      margin-bottom: 16px;
+      font-family: 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-pale);
+      letter-spacing: 1px;
+      max-width: 100%;
+    }
+
+    .hero-names-bn {
+      font-family: 'Galada', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: clamp(40px, 8vw, 62px);
+      line-height: 1.2;
+      color: #fff6df;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-ampersand {
+      display: inline-block;
+      margin: 0 10px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 0.82em;
+      color: var(--gold-light);
+    }
+
+    .hero-names-en {
+      font-family: 'Great Vibes', 'Gabriola', cursive;
+      font-size: clamp(32px, 6vw, 48px);
+      color: var(--gold-light);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .hero-parents-line {
+      font-size: 18px;
+      color: var(--gold-pale);
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+
+    /* Countdown Grid */
+    .countdown-wrap {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(68px, 92px));
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .cd-box {
+      padding: 12px 6px;
+      border-radius: 12px;
+      background: rgba(29, 4, 8, 0.58);
+      border: 1px solid rgba(242, 213, 134, 0.42);
+      backdrop-filter: blur(6px);
+    }
+
+    .cd-num {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold-light);
+    }
+
+    .cd-lbl {
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .hero-date-banner {
+      margin-top: 22px;
+      font-size: 16.5px;
+      color: #fff3d2;
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       IVORY HERITAGE CARDS (INVITATION, FAMILIES, VENUE, RSVP)
+       ============================================================ */
+    .ivory-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      background: radial-gradient(circle at 50% 35%, #fffdf8 0%, #fbf3e2 70%, #f3e4c7 100%);
+      color: var(--ink);
+      border: 2px solid rgba(207, 159, 58, 0.65);
+      box-shadow: var(--shadow-royal);
+      overflow: hidden;
+    }
+
+    .ivory-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(109, 14, 29, 0.3);
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-eyebrow {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif Bengali', 'Cinzel', Georgia, serif;
+      font-size: clamp(24px, 4vw, 31px);
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .ornament-line span {
+      width: 64px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+    }
+
+    /* ============================================================
+       HEARTFELT LETTER + VEDIC MANTRA POPUP
+       ============================================================ */
+    .letter-box {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 17.5px;
+      line-height: 1.78;
+      color: #2b1013;
+    }
+
+    .letter-salute {
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+
+    .letter-box p {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .mantra-pill {
+      display: inline;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(184, 34, 50, 0.09);
+      border: 1px solid rgba(184, 34, 50, 0.25);
+      color: var(--crimson);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: normal;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .mantra-pill:hover {
+      background: rgba(207, 159, 58, 0.24);
+    }
+
+    .mantra-meaning {
+      display: none;
+      margin: 10px 0 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.82);
+      border-left: 3.5px solid var(--gold-dark);
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .mantra-meaning.open {
+      display: block;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-signoff {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(152, 111, 30, 0.45);
+    }
+
+    /* ============================================================
+       THE TWO FAMILIES (পরিচিতি)
+       ============================================================ */
+    .families-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .family-panel {
+      background: rgba(255, 253, 248, 0.86);
+      border: 1px solid rgba(152, 111, 30, 0.38);
+      border-radius: 14px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 20px rgba(109, 14, 29, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .family-panel:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(109, 14, 29, 0.11);
+    }
+
+    .family-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-mid));
+      color: #fff6de;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .family-star {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .family-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 16px;
+    }
+
+    .family-list li {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 8px;
+    }
+
+    .family-list .k {
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    /* ============================================================
+       EVENT DETAILS, MAP & CALENDAR ACTIONS
+       ============================================================ */
+    .event-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .event-tile {
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(152, 111, 30, 0.42);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tile-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tile-main {
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tile-sub {
+      font-size: 15.5px;
+      color: var(--ink-soft);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--crimson-mid), var(--crimson));
+      color: #fff6de;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(109, 14, 29, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(109, 14, 29, 0.32);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-dark);
+      background: rgba(207, 159, 58, 0.12);
+      color: var(--crimson);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(207, 159, 58, 0.28);
+    }
+
+    /* ============================================================
+       INTERACTIVE ASHIRBAD / BLESSINGS & WHATSAPP RSVP
+       ============================================================ */
+    .rsvp-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .rsvp-form {
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(152, 111, 30, 0.4);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 5px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(152, 111, 30, 0.42);
+      background: #fffdf9;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-control:focus {
+      border-color: var(--crimson);
+    }
+
+    .blessing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid rgba(109, 14, 29, 0.28);
+      background: rgba(184, 34, 50, 0.06);
+      color: var(--crimson);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.selected,
+    .chip:hover {
+      background: var(--crimson);
+      color: #fff6de;
+      border-color: var(--crimson);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+    }
+
+    .wishes-wall {
+      background: rgba(255, 253, 248, 0.82);
+      border: 1px solid rgba(152, 111, 30, 0.36);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    .wish-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border-left: 3px solid var(--gold);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .wish-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--crimson);
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .wish-badge {
+      font-size: 12px;
+      color: var(--gold-dark);
+    }
+
+    .wish-text {
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* ============================================================
+       FOOTER CONTACT & SHARE
+       ============================================================ */
+    .contact-footer {
+      border-radius: var(--radius-lg);
+      padding: 30px 24px;
+      text-align: center;
+      background: linear-gradient(155deg, rgba(84, 9, 20, 0.94), rgba(43, 4, 10, 0.96));
+      border: 1.5px solid rgba(242, 213, 134, 0.44);
+      box-shadow: var(--shadow-royal);
+    }
+
+    .contact-numbers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 248, 236, 0.09);
+      border: 1px solid rgba(242, 213, 134, 0.45);
+      color: #fff5db;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+
+    .contact-pill:hover {
+      background: rgba(207, 159, 58, 0.28);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #2b060c;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 300;
+      opacity: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Language Visibility */
+    [data-lang="bn"] { display: none; }
+    body.lang-bn [data-lang="bn"] { display: block; }
+    body.lang-bn ul.family-list[data-lang="bn"] { display: flex; }
+    body.lang-bn [data-lang="en"] { display: none; }
+    body.lang-bn span[data-lang="bn"],
+    body.lang-bn a[data-lang="bn"],
+    body.lang-bn button[data-lang="bn"] { display: inline-flex; }
+    span[data-lang="en"],
+    a[data-lang="en"],
+    button[data-lang="en"] { display: inline-flex; }
+    body.lang-bn span[data-lang="en"],
+    body.lang-bn a[data-lang="en"],
+    body.lang-bn button[data-lang="en"] { display: none; }
+
+    /* Responsive */
+    @media (max-width: 740px) {
+      .families-grid,
+      .event-grid,
+      .rsvp-grid {
+        grid-template-columns: 1fr;
+      }
+      .ivory-card {
+        padding: 26px 16px;
+      }
+      .hero-card {
+        padding: 38px 16px 34px;
+      }
+      .hero-shubho {
+        font-size: 16px;
+        gap: 8px;
+        padding: 4px 12px;
+      }
+      .countdown-wrap {
+        display: grid;
+        width: 100%;
+        max-width: 340px;
+        margin: 8px auto 0;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .cd-num {
+        font-size: 21px;
+      }
+      .family-list li {
+        grid-template-columns: 76px 1fr;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .brand-mini {
+        display: none;
+      }
+      .topbar-inner {
+        justify-content: center;
+      }
+      .envelope-card {
+        padding: 32px 18px 28px;
+      }
+      .env-couple-bn {
+        font-size: 31px;
+      }
+    }
+  </style>
+</head>
+<body class="lang-en">
+
+  <!-- Gentle Falling Golden Petals Canvas -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- ============================================================
+       INTERACTIVE SEALED ENVELOPE WELCOME GATE
+       ============================================================ -->
+  <div id="envelopeOverlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
+    <div class="envelope-card">
+      <div class="env-invocation">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+      <div class="env-to">Roy Family Cordially Invites You</div>
+
+      <div class="env-couple-bn">অলভিয়া ও সুদীপ্ত</div>
+      <div class="env-couple-en">Olivia &amp; Sudipta</div>
+
+      <button class="wax-seal-btn" id="openInviteBtn" aria-label="Tap to open wedding invitation">
+        <span class="wax-seal-bn">শুভবিবাহ</span>
+        <span class="wax-seal-sub">Tap to Open</span>
+      </button>
+
+      <div class="env-hint bn">আমন্ত্রণপত্র খুলতে স্বর্ণমোহরে স্পর্শ করুন ✨</div>
+      <div class="env-date">Tuesday, 16th February 2027 &bull; ৩রা ফাল্গুন, ১৪৩৩</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       STICKY TOP CONTROLS (LANGUAGE, MUSIC, SHARE)
+       ============================================================ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mini">অলভিয়া ❤️ সুদীপ্ত</div>
+      <div class="controls-group">
+        <div class="pill-switch" role="group" aria-label="Language Switch">
+          <button id="btnLangEn" class="active" onclick="setLang('en')">English</button>
+          <button id="btnLangBn" onclick="setLang('bn')">বাংলা</button>
+        </div>
+        <button class="icon-btn" id="musicBtn" onclick="toggleMusic()">🔔 <span id="musicLabel">Music Off</span></button>
+        <button class="icon-btn" onclick="shareInvite()">📤 Share</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+
+    <!-- ============================================================
+         1. HERO SECTION + LIVE COUNTDOWN
+         ============================================================ -->
+    <section class="hero-card reveal visible">
+      <!-- Rotating Gold Alpona Mandala -->
+      <svg class="mandala-bg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="200" cy="200" r="185" stroke="#f2d586" stroke-width="1.2" stroke-dasharray="6 6" />
+        <circle cx="200" cy="200" r="150" stroke="#f2d586" stroke-width="1.4" />
+        <circle cx="200" cy="200" r="110" stroke="#f2d586" stroke-width="1" stroke-dasharray="3 5" />
+        <g id="m-petal" stroke="#f2d586" stroke-width="1.2">
+          <path d="M200 18 C215 48, 215 72, 200 90 C185 72, 185 48, 200 18 Z" />
+        </g>
+        <use href="#m-petal" transform="rotate(30 200 200)" />
+        <use href="#m-petal" transform="rotate(60 200 200)" />
+        <use href="#m-petal" transform="rotate(90 200 200)" />
+        <use href="#m-petal" transform="rotate(120 200 200)" />
+        <use href="#m-petal" transform="rotate(150 200 200)" />
+        <use href="#m-petal" transform="rotate(180 200 200)" />
+        <use href="#m-petal" transform="rotate(210 200 200)" />
+        <use href="#m-petal" transform="rotate(240 200 200)" />
+        <use href="#m-petal" transform="rotate(270 200 200)" />
+        <use href="#m-petal" transform="rotate(300 200 200)" />
+        <use href="#m-petal" transform="rotate(330 200 200)" />
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-mantra">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+        <div class="hero-shubho">
+          <span>✦</span>
+          <span>শুভবিবাহ &bull; Wedding Invitation</span>
+          <span>✦</span>
+        </div>
+
+        <h1 class="hero-names-bn">
+          অলভিয়া <span class="hero-ampersand">&amp;</span> সুদীপ্ত
+        </h1>
+        <div class="hero-names-en">Olivia &amp; Sudipta</div>
+
+        <p class="hero-parents-line" data-lang="en">
+          With the blessings of <strong>Mr. Manas Roy &amp; Mrs. Baisakhi Roy</strong>, we joyfully invite you and your family to celebrate our wedding union.
+        </p>
+        <p class="hero-parents-line bn" data-lang="bn">
+          <strong>শ্রী মানস রায় ও শ্রীমতী বৈশাখী রায়</strong>-এর পক্ষ থেকে সাদর আমন্ত্রণ — আমাদের কন্যা কল্যাণীয়া অলভিয়া ও কল্যাণীয় সুদীপ্ত-র শুভপরিণয়ে আপনার সপরিবার উপস্থিতি একান্ত কাম্য।
+        </p>
+
+        <!-- Real-Time Countdown -->
+        <div class="countdown-wrap" aria-label="Wedding Countdown">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">--</div>
+            <div class="cd-lbl" data-lang="en">Days</div>
+            <div class="cd-lbl bn" data-lang="bn">দিন</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">--</div>
+            <div class="cd-lbl" data-lang="en">Hours</div>
+            <div class="cd-lbl bn" data-lang="bn">ঘণ্টা</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">--</div>
+            <div class="cd-lbl" data-lang="en">Mins</div>
+            <div class="cd-lbl bn" data-lang="bn">মিনিট</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">--</div>
+            <div class="cd-lbl" data-lang="en">Secs</div>
+            <div class="cd-lbl bn" data-lang="bn">সেকেন্ড</div>
+          </div>
+        </div>
+
+        <div class="hero-date-banner">
+          🗓️ মঙ্গলবার, ৩রা ফাল্গুন ১৪৩৩ &bull; Tuesday, 16th February 2027 (Evening)
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. CORDIAL INVITATION LETTER (সবিনয় নিবেদন)
+         ============================================================ -->
+    <section class="ivory-card reveal">
+      <div class="section-head">
+        <div class="section-eyebrow" data-lang="en">Cordial Invitation</div>
+        <div class="section-eyebrow bn" data-lang="bn">সাদর নিমন্ত্রণপত্র</div>
+        <h2 class="section-title" data-lang="en">A Sacred Union of Two Hearts</h2>
+        <h2 class="section-title bn" data-lang="bn">॥ সবিনয় নিবেদন ॥</h2>
+        <div class="ornament-line"><span></span>🪔<span></span></div>
+      </div>
+
+      <!-- English Version -->
+      <div class="letter-box" data-lang="en">
+        <div class="letter-salute">Dear Well-Wisher &amp; Family,</div>
+        <p>
+          As conch shells resound amidst golden lights, joyous uludhvani fills the air, and the sweet notes of the shehnai herald a new beginning, with the sacred Vedic vow
+          <button type="button" class="mantra-pill" onclick="toggleMantra('en')">“Yadidam Hridayam Mama, Tadidam Hridayam Tava” ▾</button>
+          and Agni as witness, our beloved daughter <strong>Olivia</strong> will unite in holy matrimony with <strong>Sudipta</strong> (son of Mr. Sunil Pal &amp; Mrs. Sathi Pal of Mohanpur, Arambagh, Hooghly) on <strong>Tuesday, 16th February 2027</strong>.
+        </p>
+        <div id="mantraMeaningEn" class="mantra-meaning">
+          ✨ Meaning of the Vedic Wedding Vow: “This heart of mine becomes yours, and this heart of yours becomes mine — forever united in love, harmony, and shared grace.”
+        </div>
+        <p>
+          On this auspicious evening, we cordially request the pleasure of your gracious presence at the wedding ceremony and celebratory dinner (Pritibhoj) to shower your heartfelt blessings upon the newlyweds.
+        </p>
+        <div class="letter-signoff">
+          <div><em>Please treat this digital invitation as our personal call.</em></div>
+          <div style="text-align:right;">
+            <strong style="color:var(--crimson);">With Warm Regards,</strong><br />
+            Mr. Manas Roy &amp; Mrs. Baisakhi Roy
+          </div>
+        </div>
+      </div>
+
+      <!-- Bengali Version -->
+      <div class="letter-box bn" data-lang="bn">
+        <div class="letter-salute">সবিনয় নিবেদন, মহাশয় / মহাশয়া,</div>
+        <p>
+          আলোকের ঝর্ণাধারার সাথে বেজে উঠবে শঙ্খ, ছড়িয়ে পড়বে উলুধ্বনি, সানাইয়ে বাজবে মিলনের সুর, পবিত্র বেদমন্ত্র
+          <button type="button" class="mantra-pill bn" onclick="toggleMantra('bn')">“যদিদং হৃদয়ং মমঃ, তদিদং হৃদয়ং তবঃ” ▾</button>
+          উচ্চারণে ও অগ্নিদেবতাকে সাক্ষী করে আগামী <strong>৩রা ফাল্গুন, ১৪৩৩ (ইং ১৬ই ফেব্রুয়ারী, ২০২৭) মঙ্গলবার</strong> আমাদের কন্যা <strong>কল্যাণীয়া অলভিয়া</strong>-র সহিত মোহনপুর, আরামবাগ, হুগলী নিবাসী শ্রী সুনীল পাল মহাশয় ও শ্রীমতী সাথী পাল মহাশয়ার পুত্র <strong>কল্যাণীয় সুদীপ্ত</strong>-র শুভপরিণয় সুসম্পন্ন হইবে।
+        </p>
+        <div id="mantraMeaningBn" class="mantra-meaning bn">
+          ✨ মন্ত্রের ভাবার্থ: “আমার এই হৃদয় তোমার হউক, আর তোমার এই হৃদয় আমার হউক” — চিরন্তন প্রেম, বিশ্বাস ও সহমর্মিতার পবিত্র বন্ধন।
+        </div>
+        <p>
+          তদুপলক্ষে উক্ত দিবসে সন্ধ্যায় আপনি/আপনারা উল্লেখিত স্থানে আয়োজিত প্রীতিভোজ অনুষ্ঠানে উপস্থিত থাকিয়া নবদম্পতিকে আশীর্বাদ দানে বাধিত করিবেন।
+        </p>
+        <div class="letter-signoff">
+          <div><em>পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়। ইতি –</em></div>
+          <div style="text-align:right;">
+            <strong style="color:var(--crimson);">বিনীত / বিনীতা</strong><br />
+            শ্রী মানস রায় ও শ্রীমতী বৈশাখী রায়
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. THE TWO FAMILIES (পরিচিতি)
+         ============================================================ -->
+    <section class="ivory-card reveal">
+      <div class="section-head">
+        <div class="section-eyebrow" data-lang="en">Introduction</div>
+        <div class="section-eyebrow bn" data-lang="bn">পরিবার পরিচিতি</div>
+        <h2 class="section-title" data-lang="en">The Two Families</h2>
+        <h2 class="section-title bn" data-lang="bn">॥ পরিচিতি ॥</h2>
+        <div class="ornament-line"><span></span>🪷<span></span></div>
+      </div>
+
+      <div class="families-grid">
+        <!-- Bride's Family -->
+        <div class="family-panel">
+          <span class="family-badge" data-lang="en">Bride’s Family</span>
+          <span class="family-badge bn" data-lang="bn">পাত্রীপক্ষ</span>
+
+          <div class="family-star" data-lang="en">Olivia Roy</div>
+          <div class="family-star bn" data-lang="bn">কল্যাণীয়া অলভিয়া</div>
+
+          <ul class="family-list" data-lang="en">
+            <li><span class="k">Father</span><span>Mr. Manas Roy</span></li>
+            <li><span class="k">Mother</span><span>Mrs. Baisakhi Roy</span></li>
+            <li><span class="k">Brother</span><span>Mr. Somnath Roy</span></li>
+            <li><span class="k">Residence</span><span>Bheutia, Jashar, Pursurah, Hooghly – 712415</span></li>
+          </ul>
+
+          <ul class="family-list bn" data-lang="bn">
+            <li><span class="k">পিতা</span><span>শ্রী মানস রায়</span></li>
+            <li><span class="k">মাতা</span><span>শ্রীমতী বৈশাখী রায়</span></li>
+            <li><span class="k">দাদা</span><span>শ্রী সোমনাথ রায়</span></li>
+            <li><span class="k">নিবাস</span><span>ভেউটিয়া, জষাড়, পুরশুড়া, হুগলী, পিন - ৭১২৪১৫</span></li>
+          </ul>
+        </div>
+
+        <!-- Groom's Family -->
+        <div class="family-panel">
+          <span class="family-badge" data-lang="en">Groom’s Family</span>
+          <span class="family-badge bn" data-lang="bn">পাত্রপক্ষ</span>
+
+          <div class="family-star" data-lang="en">Sudipta Pal</div>
+          <div class="family-star bn" data-lang="bn">কল্যাণীয় সুদীপ্ত</div>
+
+          <ul class="family-list" data-lang="en">
+            <li><span class="k">Father</span><span>Mr. Sunil Pal</span></li>
+            <li><span class="k">Mother</span><span>Mrs. Sathi Pal</span></li>
+            <li><span class="k">Brother</span><span>Mr. Subrata Pal</span></li>
+            <li><span class="k">Residence</span><span>Mohanpur, Hatbasantapur, Arambagh, Hooghly – 712413</span></li>
+          </ul>
+
+          <ul class="family-list bn" data-lang="bn">
+            <li><span class="k">পিতা</span><span>শ্রী সুনীল পাল</span></li>
+            <li><span class="k">মাতা</span><span>শ্রীমতী সাথী পাল</span></li>
+            <li><span class="k">দাদা</span><span>শ্রী সুব্রত পাল</span></li>
+            <li><span class="k">নিবাস</span><span>মোহনপুর, হাটবসন্তপুর, আরামবাগ, হুগলী, পিন - ৭১২৪১৩</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. WHEN & WHERE (স্মারকলিপি + MAP + CALENDAR)
+         ============================================================ -->
+    <section class="ivory-card reveal">
+      <div class="section-head">
+        <div class="section-eyebrow" data-lang="en">Ceremony Schedule &amp; Venue</div>
+        <div class="section-eyebrow bn" data-lang="bn">শুভ অনুষ্ঠান ও স্থান</div>
+        <h2 class="section-title" data-lang="en">When &amp; Where</h2>
+        <h2 class="section-title bn" data-lang="bn">॥ স্মারকলিপি ॥</h2>
+        <div class="ornament-line"><span></span>🐚<span></span></div>
+      </div>
+
+      <div class="event-grid">
+        <!-- Date & Time Tile -->
+        <div class="event-tile">
+          <div>
+            <div class="tile-title" data-lang="en">📅 Auspicious Date &amp; Time</div>
+            <div class="tile-title bn" data-lang="bn">📅 শুভবিবাহের দিন ও সময়</div>
+            <div class="tile-main" style="margin-top:8px;" data-lang="en">Tuesday, 16th February 2027 &bull; Evening</div>
+            <div class="tile-main bn" style="margin-top:8px;" data-lang="bn">৩রা ফাল্গুন, ১৪৩৩ (ইং ১৬ই ফেব্রুয়ারী, ২০২৭) মঙ্গলবার, সন্ধ্যা</div>
+            <p class="tile-sub" style="margin-top:6px;" data-lang="en">
+              Wedding Rituals &amp; Pritibhoj (Celebratory Feast) begin in the evening. Save the date so you don’t miss a moment!
+            </p>
+            <p class="tile-sub bn" style="margin-top:6px;" data-lang="bn">
+              সন্ধ্যাবেলায় শুভবিবাহ ও প্রীতিভোজের আয়োজন। আপনার ক্যালেন্ডারে দিনটি সংরক্ষণ করে রাখুন!
+            </p>
+          </div>
+          <div class="action-row">
+            <a class="btn-primary" target="_blank" rel="noopener"
+               href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Olivia+%26+Sudipta+Wedding+Ceremony&dates=20270216T130000Z/20270216T173000Z&details=Wedding+Ceremony+of+Olivia+(daughter+of+Mr.+Manas+Roy+%26+Mrs.+Baisakhi+Roy)+with+Sudipta.&location=Bheutia%2C+Jashar%2C+Pursurah%2C+Hooghly+712415">
+              📆 Google Calendar
+            </a>
+            <button class="btn-outline" onclick="downloadIcs()">⬇️ Apple / Outlook (.ics)</button>
+          </div>
+        </div>
+
+        <!-- Venue Tile -->
+        <div class="event-tile">
+          <div>
+            <div class="tile-title" data-lang="en">📍 Wedding Venue</div>
+            <div class="tile-title bn" data-lang="bn">📍 বিবাহবাসর</div>
+            <div class="tile-main" style="margin-top:8px;" data-lang="en">“Own Residence” (Roy Bari)</div>
+            <div class="tile-main bn" style="margin-top:8px;" data-lang="bn">“মদীয় বাসভবন” (রায় বাড়ি)</div>
+            <p class="tile-sub" style="margin-top:6px;" data-lang="en">
+              Bheutia, Jashar, Pursurah, Hooghly, West Bengal – 712415
+            </p>
+            <p class="tile-sub bn" style="margin-top:6px;" data-lang="bn">
+              ভেউটিয়া, জষাড়, পুরশুড়া, হুগলী, পিন - ৭১২৪১৫
+            </p>
+          </div>
+          <div class="action-row">
+            <a class="btn-primary" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/search/?api=1&query=Bheutia+Pursurah+Hooghly+712415">
+              🗺️ Open in Google Maps
+            </a>
+            <button class="btn-outline" onclick="copyAddress()">📋 Copy Address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. INTERACTIVE BLESSINGS (ASHIRBAD) & WHATSAPP RSVP
+         ============================================================ -->
+    <section class="ivory-card reveal">
+      <div class="section-head">
+        <div class="section-eyebrow" data-lang="en">Blessings &amp; RSVP</div>
+        <div class="section-eyebrow bn" data-lang="bn">আশীর্বাদ ও উপস্থিতি</div>
+        <h2 class="section-title" data-lang="en">Shower Your Blessings on the Couple</h2>
+        <h2 class="section-title bn" data-lang="bn">নবদম্পতিকে আশীর্বাদ ও শুভেচ্ছা জানান</h2>
+        <div class="ornament-line"><span></span>💐<span></span></div>
+      </div>
+
+      <div class="rsvp-grid">
+        <form class="rsvp-form" id="wishForm" onsubmit="handleWishSubmit(event)">
+          <div>
+            <label class="field-label" for="guestName" data-lang="en">Your Name</label>
+            <label class="field-label bn" for="guestName" data-lang="bn">আপনার নাম</label>
+            <input class="input-control" id="guestName" type="text" required placeholder="e.g., Anirban Chatterjee / অনির্বাণ" />
+          </div>
+
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="guestAttend" data-lang="en">Will you join us?</label>
+              <label class="field-label bn" for="guestAttend" data-lang="bn">আপনি কি উপস্থিত থাকবেন?</label>
+              <select class="input-control" id="guestAttend">
+                <option value="Joyfully Attending">Joyfully Attending / অবশ্যই আসছি</option>
+                <option value="Sending Warm Blessings">Sending Warm Blessings / শুভেচ্ছা রইল</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="guestCount" data-lang="en">Guests</label>
+              <label class="field-label bn" for="guestCount" data-lang="bn">জনসংখ্যা</label>
+              <input class="input-control" id="guestCount" type="number" min="1" max="15" value="2" />
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" data-lang="en">Pick a Blessing</span>
+            <span class="field-label bn" data-lang="bn">একটি আশীর্বাদ বেছে নিন</span>
+            <div class="blessing-chips">
+              <button type="button" class="chip selected" onclick="pickChip(this, 'শুভ বিবাহ! চিরসুখী হও 💐')">💐 শুভ বিবাহ! চিরসুখী হও</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'Wishing Olivia & Sudipta a lifetime of love ✨')">✨ Lifetime of Love</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'অন্তরের অফুরন্ত ভালোবাসা ও আশীর্বাদ রইল 🪔')">🪔 অফুরন্ত আশীর্বাদ</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="guestMessage" data-lang="en">Your Message</label>
+            <label class="field-label bn" for="guestMessage" data-lang="bn">আপনার বার্তা</label>
+            <textarea class="input-control" id="guestMessage" rows="2">শুভ বিবাহ! চিরসুখী হও 💐</textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" class="btn-primary">🌸 Post Blessing Here</button>
+            <button type="button" class="btn-outline" onclick="sendWhatsAppRsvp()">💬 Send RSVP on WhatsApp</button>
+          </div>
+        </form>
+
+        <div>
+          <div class="wishes-wall" id="wishesWall" aria-live="polite">
+            <div class="wish-item">
+              <div class="wish-head">
+                <span>Roy &amp; Pal Family</span>
+                <span class="wish-badge">✦ Hosts</span>
+              </div>
+              <div class="wish-text bn">
+                আপনাদের সকলের সপরিবার উপস্থিতি ও আশীর্বাদ আমাদের এই শুভ অনুষ্ঠানের সর্বশ্রেষ্ঠ উপহার। ❤️
+              </div>
+            </div>
+            <div class="wish-item">
+              <div class="wish-head">
+                <span>Somnath Roy (Dada)</span>
+                <span class="wish-badge">💐 Attending</span>
+              </div>
+              <div class="wish-text">
+                Can’t wait to welcome everyone home to celebrate Bon’s big day! ✨
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. CONTACT & SHARE FOOTER
+         ============================================================ -->
+    <footer class="contact-footer reveal">
+      <div class="hero-mantra" style="margin-bottom:6px;">॥ অপেক্ষায় রইলাম ॥</div>
+      <div style="font-size:18px; color:var(--gold-pale);" data-lang="en">
+        For directions or any assistance, please reach out to us anytime
+      </div>
+      <div style="font-size:18px; color:var(--gold-pale);" class="bn" data-lang="bn">
+        যাতায়াত বা যেকোনো প্রয়োজনে নির্দ্বিধায় যোগাযোগ করুন
+      </div>
+
+      <div class="contact-numbers">
+        <a class="contact-pill" href="tel:+919564690340">📞 +91 95646 90340</a>
+        <a class="contact-pill" href="tel:+918957956029">📞 +91 89579 56029</a>
+        <a class="contact-pill" target="_blank" rel="noopener" href="https://wa.me/919564690340">💬 WhatsApp Family</a>
+      </div>
+
+      <button class="btn-primary" onclick="shareInvite()">📤 Share This Invitation with Friends &amp; Family</button>
+      <div style="margin-top:16px; font-size:13.5px; color:rgba(251,240,207,0.72);">
+        Made with ❤️ for Olivia &amp; Sudipta &bull; 16th February 2027
+      </div>
+    </footer>
+
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       1. ENVELOPE OPENING & CELEBRATION BURST
+       ============================================================ */
+    const overlay = document.getElementById('envelopeOverlay');
+    const openBtn = document.getElementById('openInviteBtn');
+
+    openBtn.addEventListener('click', () => {
+      overlay.classList.add('opened');
+      setTimeout(() => overlay.classList.add('gone'), 860);
+      burstPetals(42);
+      startMusic();
+    });
+
+    /* ============================================================
+       2. LANGUAGE TOGGLE (ENGLISH / বাংলা)
+       ============================================================ */
+    function setLang(lang) {
+      document.body.classList.toggle('lang-bn', lang === 'bn');
+      document.getElementById('btnLangEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnLangBn').classList.toggle('active', lang === 'bn');
+    }
+
+    /* ============================================================
+       3. MANTRA MEANING REVEAL
+       ============================================================ */
+    function toggleMantra(lang) {
+      const id = lang === 'bn' ? 'mantraMeaningBn' : 'mantraMeaningEn';
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    /* ============================================================
+       4. LIVE WEDDING COUNTDOWN (16 FEB 2027 18:30 IST)
+       ============================================================ */
+    const weddingTime = new Date('2027-02-16T18:30:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, weddingTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ============================================================
+       5. FALLING GOLDEN & MARIGOLD PETALS ANIMATION
+       ============================================================ */
+    const canvas = document.getElementById('petalCanvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createPetal(fromTop = true, burst = false) {
+      const colors = ['#f2d586', '#e8a938', '#f7df9c', '#d84a55', '#fff2cb'];
+      return {
+        x: burst ? canvas.width * (0.25 + Math.random() * 0.5) : Math.random() * canvas.width,
+        y: burst ? canvas.height * 0.45 : (fromTop ? -15 : Math.random() * canvas.height),
+        r: 4 + Math.random() * 5.5,
+        vx: burst ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 0.9,
+        vy: burst ? -Math.random() * 5 - 1 : 0.7 + Math.random() * 1.1,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.05,
+        alpha: 0.45 + Math.random() * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    for (let i = 0; i < 24; i++) petals.push(createPetal(false, false));
+
+    function burstPetals(count) {
+      for (let i = 0; i < count; i++) petals.push(createPetal(false, true));
+    }
+
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+        p.y += p.vy;
+        p.vy = Math.min(p.vy + 0.03, 1.9);
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        if (p.y > canvas.height + 20) {
+          if (petals.length > 26) petals.splice(i, 1);
+          else petals[i] = createPetal(true, false);
+        }
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    /* ============================================================
+       6. SOOTHING WEB AUDIO RAAG BHUPALI CHIMES (SELF-CONTAINED)
+       ============================================================ */
+    let audioCtx = null;
+    let musicTimer = null;
+    let isPlaying = false;
+    // Raag Bhupali pentatonic frequencies (Sa Re Ga Pa Dha Sa')
+    const melody = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63];
+    let noteIdx = 0;
+
+    function playChime(freq) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.85);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        document.getElementById('musicBtn').classList.add('playing');
+        document.getElementById('musicLabel').textContent = 'Music On';
+        playChime(melody[noteIdx++ % melody.length]);
+        musicTimer = setInterval(() => {
+          playChime(melody[noteIdx++ % melody.length]);
+        }, 1150);
+      } catch (e) {
+        // Ignore if browser blocks audio
+      }
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      clearInterval(musicTimer);
+      document.getElementById('musicBtn').classList.remove('playing');
+      document.getElementById('musicLabel').textContent = 'Music Off';
+    }
+
+    function toggleMusic() {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    }
+
+    /* ============================================================
+       7. SCROLL REVEAL OBSERVER
+       ============================================================ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ============================================================
+       8. INTERACTIVE BLESSINGS, WHATSAPP RSVP, CALENDAR & SHARE
+       ============================================================ */
+    function pickChip(btn, text) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('guestMessage').value = text;
+    }
+
+    function loadSavedWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('olivia_sudipta_wishes') || '[]');
+        const wall = document.getElementById('wishesWall');
+        saved.forEach(w => appendWishNode(wall, w, true));
+      } catch (e) {}
+    }
+
+    function appendWishNode(wall, w, prepend = false) {
+      const div = document.createElement('div');
+      div.className = 'wish-item';
+      const head = document.createElement('div');
+      head.className = 'wish-head';
+      const nameSpan = document.createElement('span');
+      nameSpan.textContent = w.name;
+      const badgeSpan = document.createElement('span');
+      badgeSpan.className = 'wish-badge';
+      badgeSpan.textContent = w.badge;
+      head.appendChild(nameSpan);
+      head.appendChild(badgeSpan);
+
+      const body = document.createElement('div');
+      body.className = 'wish-text';
+      body.textContent = w.message;
+
+      div.appendChild(head);
+      div.appendChild(body);
+      if (prepend) wall.prepend(div);
+      else wall.appendChild(div);
+    }
+
+    function handleWishSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const attend = document.getElementById('guestAttend').value;
+      const count = document.getElementById('guestCount').value || '1';
+      const message = document.getElementById('guestMessage').value.trim();
+      if (!name) return;
+
+      const wish = {
+        name,
+        badge: attend.includes('Attending') ? `🌸 Attending (${count})` : '✨ Blessings',
+        message: message || 'শুভ বিবাহ! 💐'
+      };
+      appendWishNode(document.getElementById('wishesWall'), wish, true);
+      try {
+        const existing = JSON.parse(localStorage.getItem('olivia_sudipta_wishes') || '[]');
+        existing.push(wish);
+        localStorage.setItem('olivia_sudipta_wishes', JSON.stringify(existing));
+      } catch (e) {}
+
+      burstPetals(32);
+      showToast('Thank you for your warm blessings! 🌸');
+      document.getElementById('guestName').value = '';
+    }
+
+    function sendWhatsAppRsvp() {
+      const name = document.getElementById('guestName').value.trim() || 'A Well-Wisher';
+      const attend = document.getElementById('guestAttend').value;
+      const count = document.getElementById('guestCount').value || '1';
+      const message = document.getElementById('guestMessage').value.trim();
+      const text = `শুভবিবাহ — Olivia & Sudipta\nName: ${name}\nStatus: ${attend} (Guests: ${count})\nBlessings: ${message}`;
+      window.open(`https://wa.me/919564690340?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function copyAddress() {
+      const addr = 'Own Residence, Bheutia, Jashar, Pursurah, Hooghly, West Bengal - 712415';
+      navigator.clipboard?.writeText(addr).then(() => {
+        showToast('Venue address copied! 📋');
+      }).catch(() => {
+        showToast(addr);
+      });
+    }
+
+    function downloadIcs() {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Olivia Sudipta Wedding//EN',
+        'BEGIN:VEVENT',
+        'UID:olivia-sudipta-20270216@royfamily',
+        'DTSTAMP:20261214T170000Z',
+        'DTSTART:20270216T130000Z',
+        'DTEND:20270216T173000Z',
+        'SUMMARY:Wedding Ceremony - Olivia & Sudipta (শুভবিবাহ)',
+        'DESCRIPTION:Mr. Manas Roy & Mrs. Baisakhi Roy cordially invite you to the Wedding Ceremony of Olivia with Sudipta.',
+        'LOCATION:Own Residence, Bheutia, Jashar, Pursurah, Hooghly - 712415',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Olivia-Sudipta-Wedding.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Calendar invite downloaded! 📆');
+    }
+
+    function shareInvite() {
+      const shareText = 'শুভবিবাহ — You are cordially invited to the Wedding Ceremony of Olivia & Sudipta on Tuesday, 16th February 2027 at Bheutia, Pursurah, Hooghly.';
+      if (navigator.share) {
+        navigator.share({
+          title: 'Olivia & Sudipta — Wedding Invitation',
+          text: shareText,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(`${shareText} ${window.location.href}`).then(() => {
+          showToast('Invitation message & link copied! Share on WhatsApp 💬');
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    loadSavedWishes();
+
+    // Optional URL params (?lang=bn, ?open=1) for direct sharing or preview
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('lang') === 'bn') setLang('bn');
+    if (urlParams.get('open') === '1') {
+      overlay.classList.add('opened', 'gone');
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>

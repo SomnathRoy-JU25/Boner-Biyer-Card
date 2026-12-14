@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভবিবাহ — অলভিয়া ও সুদীপ্ত | Olivia &amp; Sudipta Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Galada&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-deep: #4e0914;
+      --crimson: #731020;
+      --crimson-bright: #981b2e;
+      --sindoor: #b52432;
+      --gold-dark: #9c7424;
+      --gold: #c99d3b;
+      --gold-light: #edd082;
+      --gold-pale: #f9ebc2;
+      --ivory: #fdf8ee;
+      --ivory-warm: #f7eedc;
+      --ink-dark: #2c1215;
+      --ink-muted: #5b2e33;
+      --card-w: 640px;
+      --card-h: 905px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(201, 157, 59, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(152, 27, 46, 0.25), transparent 50%),
+        linear-gradient(155deg, #20070b 0%, #340b12 45%, #1d0609 100%);
+      color: var(--ivory);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 18px 60px;
+    }
+
+    /* Interactive Toolbar (Hidden in Print / Export) */
+    .toolbar {
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(34, 7, 11, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(237, 208, 130, 0.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .toolbar-title {
+      font-family: 'Tiro Bangla', 'Nirmala UI', serif;
+      color: var(--gold-light);
+      font-size: 15px;
+      padding: 0 10px 0 6px;
+      border-right: 1px solid rgba(237, 208, 130, 0.28);
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(237, 208, 130, 0.35);
+      background: rgba(255, 248, 236, 0.06);
+      color: var(--gold-pale);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(201, 157, 59, 0.22);
+      border-color: var(--gold-light);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #24070a;
+      border-color: var(--gold-light);
+    }
+
+    .btn-print {
+      background: linear-gradient(135deg, #b52432 0%, #731020 100%);
+      border-color: var(--gold);
+      color: #fff6df;
+    }
+
+    .btn-print:hover {
+      background: linear-gradient(135deg, #c92b3b 0%, #8a1427 100%);
+    }
+
+    /* Cards Showcase Stage */
+    .cards-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px;
+      width: 100%;
+      max-width: 2040px;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-wrapper.hidden {
+      display: none;
+    }
+
+    .card-caption {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.85;
+    }
+
+    /* Base Card Shell */
+    .wedding-card {
+      width: var(--card-w);
+      height: var(--card-h);
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(237, 208, 130, 0.35);
+      background-color: var(--ivory);
+      color: var(--ink-dark);
+    }
+
+    /* Subtle silk / handmade paper texture overlay */
+    .paper-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        radial-gradient(rgba(156, 116, 36, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(115, 16, 32, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      z-index: 1;
+    }
+
+    /* ============================================================
+       CARD 1: ROYAL CRIMSON COVER (শুভবিবাহ)
+       ============================================================ */
+    .card-cover {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(181, 36, 50, 0.55) 0%, rgba(102, 13, 26, 0.92) 56%, #3f060f 100%);
+      color: var(--gold-pale);
+    }
+
+    .card-cover .paper-texture {
+      opacity: 0.18;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(237, 208, 130, 0.05) 0, rgba(237, 208, 130, 0.05) 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(237, 208, 130, 0.05) 0, rgba(237, 208, 130, 0.05) 1px, transparent 1px, transparent 10px);
+    }
+
+    .frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 58px 54px 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-invocation {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--gold-light);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-prajapati-wrap {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .crest-container {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .crest-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .crest-names {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 18px;
+    }
+
+    .crest-bn-name {
+      font-family: 'Galada', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 400;
+      color: #fff4d6;
+      text-shadow: 0 2px 10px rgba(45, 4, 10, 0.85);
+    }
+
+    .crest-knot {
+      margin: 2px 0;
+    }
+
+    .crest-en-sub {
+      margin-top: 6px;
+      font-family: 'Great Vibes', 'Gabriola', cursive;
+      font-size: 27px;
+      color: var(--gold-light);
+      letter-spacing: 0.8px;
+    }
+
+    .shubho-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shubho-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .shubho-title {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      background: linear-gradient(180deg, #fff7df 0%, #f0cf7b 55%, #c89732 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+      padding: 2px 8px;
+    }
+
+    .cover-date-pill {
+      margin-top: 4px;
+      padding: 10px 26px;
+      border-top: 1px solid rgba(237, 208, 130, 0.48);
+      border-bottom: 1px solid rgba(237, 208, 130, 0.48);
+      background: rgba(34, 4, 9, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cover-date-bn {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff3d2;
+    }
+
+    .cover-date-en {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       CARD 2: BENGALI PATRA (পরিচিতি • স্মারকলিপি • পত্র)
+       ============================================================ */
+    .card-ivory {
+      background:
+        radial-gradient(circle at 50% 45%, #fffdf7 0%, #fbf3e2 65%, #f3e4c8 100%);
+      color: var(--ink-dark);
+    }
+
+    .bengali-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 46px 58px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bn-section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .bn-section-heading h2 {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.4px;
+    }
+
+    .parichiti-grid {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      align-items: start;
+      gap: 6px;
+      padding: 10px 14px;
+      background: rgba(255, 252, 245, 0.72);
+      border: 1px solid rgba(156, 116, 36, 0.35);
+      border-radius: 6px;
+      box-shadow: inset 0 0 14px rgba(201, 157, 59, 0.08);
+    }
+
+    .parichiti-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--ink-dark);
+    }
+
+    .parichiti-table td {
+      vertical-align: top;
+      padding: 1.5px 0;
+    }
+
+    .parichiti-table td.lbl {
+      width: 48px;
+      font-weight: 700;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+
+    .parichiti-table td.sep {
+      width: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .parichiti-table td.val {
+      font-weight: 500;
+    }
+
+    .parichiti-table tr.highlight-name td.val {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--crimson-deep);
+    }
+
+    .parichiti-center-motif {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 12px;
+    }
+
+    /* Smaraklipi Box */
+    .smarak-box {
+      margin-top: 8px;
+      padding: 8px 16px;
+      background: linear-gradient(90deg, rgba(115, 16, 32, 0.04) 0%, rgba(201, 157, 59, 0.12) 50%, rgba(115, 16, 32, 0.04) 100%);
+      border-top: 1.5px solid rgba(156, 116, 36, 0.5);
+      border-bottom: 1.5px solid rgba(156, 116, 36, 0.5);
+    }
+
+    .smarak-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .smarak-table td {
+      vertical-align: top;
+      padding: 1.5px 0;
+    }
+
+    .smarak-table td.lbl {
+      width: 82px;
+      font-weight: 700;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+
+    .smarak-table td.sep {
+      width: 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--gold-dark);
+    }
+
+    .smarak-table td.val {
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    /* Sacred Mantra Divider */
+    .sacred-divider {
+      margin: 8px 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sacred-divider span {
+      font-family: 'Noto Serif Bengali', 'Tiro Bangla', 'Nirmala UI', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.4px;
+    }
+
+    /* Invitation Letter */
+    .letter-body {
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 13.6px;
+      line-height: 1.66;
+      color: #271012;
+      padding: 2px 4px;
+    }
+
+    .letter-salutation {
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+
+    .letter-subsal {
+      margin-left: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .letter-para {
+      text-align: justify;
+      text-indent: 26px;
+      margin-bottom: 6px;
+    }
+
+    .letter-para strong {
+      color: var(--crimson-deep);
+      font-weight: 700;
+    }
+
+    .letter-mantra {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .letter-closing {
+      text-align: center;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    /* Footer of Bengali Card */
+    .bn-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 10px;
+      padding: 8px 34px 4px;
+      border-top: 1px dashed rgba(156, 116, 36, 0.45);
+      font-family: 'Tiro Bangla', 'Noto Serif Bengali', 'Nirmala UI', serif;
+      font-size: 13.2px;
+      line-height: 1.48;
+    }
+
+    .bn-contact {
+      text-align: left;
+      color: var(--ink-dark);
+    }
+
+    .bn-contact .f-head,
+    .bn-sign .f-head {
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 2px;
+    }
+
+    .bn-sign {
+      text-align: right;
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+
+    .bn-palki {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 2px;
+    }
+
+    /* ============================================================
+       CARD 3: ENGLISH INVITATION (Wedding Ceremony)
+       ============================================================ */
+    .english-inner {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 52px 62px 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .en-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .en-mantra {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: var(--crimson);
+    }
+
+    .en-parents {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      letter-spacing: 0.6px;
+      margin-top: 6px;
+    }
+
+    .en-request {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18.5px;
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    .en-ceremony-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--crimson);
+      text-transform: uppercase;
+      padding: 6px 22px;
+      border-top: 1px solid rgba(156, 116, 36, 0.45);
+      border-bottom: 1px solid rgba(156, 116, 36, 0.45);
+    }
+
+    .en-of-daughter {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .en-couple-stage {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 92px 1fr 92px;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .en-names-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .en-script-name {
+      font-family: 'Great Vibes', 'Gabriola', 'French Script MT', cursive;
+      font-size: 60px;
+      line-height: 1.08;
+      font-weight: 400;
+      color: var(--crimson);
+      text-shadow: 0 1px 0 rgba(201, 157, 59, 0.35);
+    }
+
+    .en-with {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin: -2px 0;
+    }
+
+    .en-groom-parents {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16.5px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .en-details-box {
+      width: 94%;
+      padding: 14px 18px;
+      background: rgba(255, 252, 245, 0.78);
+      border: 1.5px solid rgba(156, 116, 36, 0.5);
+      border-radius: 6px;
+      box-shadow: inset 0 0 18px rgba(201, 157, 59, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .en-on {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--gold-dark);
+    }
+
+    .en-date {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 15.8px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--crimson-deep);
+      white-space: nowrap;
+    }
+
+    .en-at {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .en-venue {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--crimson);
+    }
+
+    .en-address-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .en-footer {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 6px 30px 4px;
+    }
+
+    .en-contact {
+      text-align: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink-dark);
+    }
+
+    .en-contact .c-lbl {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      color: var(--crimson);
+      letter-spacing: 0.8px;
+      margin-bottom: 2px;
+    }
+
+    .en-regards {
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+
+    .en-regards strong {
+      display: block;
+      font-style: normal;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 13px;
+      letter-spacing: 0.8px;
+      color: var(--crimson);
+    }
+
+    /* ============================================================
+       PRINT / PDF EXPORT STYLES
+       ============================================================ */
+    @page {
+      size: 640px 905px;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .toolbar,
+      .card-caption {
+        display: none !important;
+      }
+      .cards-stage {
+        display: block !important;
+        gap: 0 !important;
+        max-width: none !important;
+      }
+      .card-wrapper {
+        display: block !important;
+        page-break-after: always;
+        break-after: page;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .card-wrapper:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .wedding-card {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        width: 640px !important;
+        height: 905px !important;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .wedding-card {
+        transform-origin: top center;
+      }
+    }
+
+    /* Clean Borderless Single-Card Export Mode */
+    body.export-mode {
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      min-height: 0 !important;
+      display: block !important;
+      overflow: hidden !important;
+    }
+    body.export-mode .toolbar,
+    body.export-mode .card-caption {
+      display: none !important;
+    }
+    body.export-mode .cards-stage {
+      display: block !important;
+      gap: 0 !important;
+      max-width: none !important;
+    }
+    body.export-mode .card-wrapper {
+      display: block !important;
+      margin: 0 !important;
+    }
+    body.export-mode .card-wrapper.hidden {
+      display: none !important;
+    }
+    body.export-mode .wedding-card {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      transform: none !important;
+      margin: 0 !important;
+      width: 640px !important;
+      height: 905px !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Interactive Viewer Toolbar -->
+  <nav class="toolbar" aria-label="Card Controls">
+    <span class="toolbar-title">অলভিয়া ও সুদীপ্ত — শুভবিবাহ</span>
+    <button class="btn active" data-view="all" onclick="setView('all')">All 3 Cards</button>
+    <button class="btn" data-view="cover" onclick="setView('cover')">1. Royal Cover</button>
+    <button class="btn" data-view="bengali" onclick="setView('bengali')">2. বাংলা পত্র</button>
+    <button class="btn" data-view="english" onclick="setView('english')">3. English Card</button>
+    <button class="btn btn-print" onclick="window.print()">Print / Save PDF</button>
+  </nav>
+
+  <main class="cards-stage">
+
+    <!-- ============================================================
+         CARD 1: ROYAL COVER
+         ============================================================ -->
+    <section class="card-wrapper" data-card="cover">
+      <div class="card-caption">Card I &bull; Royal Cover (শুভবিবাহ)</div>
+      <article class="wedding-card card-cover" id="card-cover">
+        <div class="paper-texture"></div>
+
+        <!-- Ornate Gold Alpona Frame SVG -->
+        <svg class="frame-svg" viewBox="0 0 640 905" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldFoil" x1="0" y1="0" x2="640" y2="905" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f7df94" />
+              <stop offset="35%" stop-color="#c99d3b" />
+              <stop offset="70%" stop-color="#f5dc91" />
+              <stop offset="100%" stop-color="#a57921" />
+            </linearGradient>
+          </defs>
+          <!-- Outer Double Gold Borders -->
+          <rect x="18" y="18" width="604" height="869" rx="6" stroke="url(#goldFoil)" stroke-width="2.5" />
+          <rect x="26" y="26" width="588" height="853" rx="4" stroke="url(#goldFoil)" stroke-width="1" stroke-dasharray="6 4" />
+          <rect x="34" y="34" width="572" height="837" rx="4" stroke="url(#goldFoil)" stroke-width="1.5" />
+
+          <!-- Traditional Bengal Alpona Arch Top & Bottom -->
+          <path d="M120 34 C200 72, 260 40, 320 68 C380 40, 440 72, 520 34" stroke="url(#goldFoil)" stroke-width="1.3" opacity="0.7" />
+          <path d="M120 871 C200 833, 260 865, 320 837 C380 865, 440 833, 520 871" stroke="url(#goldFoil)" stroke-width="1.3" opacity="0.7" />
+
+          <!-- Four Ornate Kalka Paisley Corners -->
+          <g id="cover-corner" stroke="url(#goldFoil)" stroke-width="1.5" fill="rgba(247,223,148,0.10)">
+            <path d="M34 92 C34 52, 52 34, 92 34 C74 52, 68 70, 52 70 C52 84, 44 92, 34 92 Z" />
+            <path d="M44 44 C64 44, 78 58, 78 74 C64 74, 54 64, 44 44 Z" fill="rgba(247,223,148,0.18)" />
+            <circle cx="88" cy="46" r="2.5" fill="url(#goldFoil)" />
+            <circle cx="46" cy="88" r="2.5" fill="url(#goldFoil)" />
+            <circle cx="99" cy="39" r="1.8" fill="url(#goldFoil)" />
+            <circle cx="39" cy="99" r="1.8" fill="url(#goldFoil)" />
+          </g>
+          <use href="#cover-corner" transform="translate(640,0) scale(-1,1)" />
+          <use href="#cover-corner" transform="translate(0,905) scale(1,-1)" />
+          <use href="#cover-corner" transform="translate(640,905) scale(-1,-1)" />
+
+          <!-- Side Mandala Medallions -->
+          <g stroke="url(#goldFoil)" stroke-width="1" opacity="0.55">
+            <circle cx="34" cy="452" r="9" fill="#4e0914" />
+            <circle cx="34" cy="452" r="4" fill="url(#goldFoil)" />
+            <circle cx="606" cy="452" r="9" fill="#4e0914" />
+            <circle cx="606" cy="452" r="4" fill="url(#goldFoil)" />
+          </g>
+        </svg>
+
+        <div class="cover-inner">
+          <!-- Sacred Invocation -->
+          <div>
+            <div class="cover-invocation">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
+            <div class="cover-prajapati-wrap">
+              <!-- Traditional Prajapati Emblem -->
+              <svg width="74" height="58" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prajapati Symbol">
+                <line x1="12" y1="12" x2="12" y2="50" stroke="#f5dc91" stroke-width="2.2" />
+                <line x1="17" y1="12" x2="17" y2="50" stroke="#f5dc91" stroke-width="1.2" />
+                <line x1="63" y1="12" x2="63" y2="50" stroke="#f5dc91" stroke-width="1.2" />
+                <line x1="68" y1="12" x2="68" y2="50" stroke="#f5dc91" stroke-width="2.2" />
+                <!-- Stylized Prajapati -->
+                <circle cx="40" cy="14" r="4.2" fill="#f5dc91" />
+                <path d="M29 18 C29 26, 35 28, 40 28 C45 28, 51 26, 51 18" stroke="#f5dc91" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="40" y1="22" x2="40" y2="39" stroke="#f5dc91" stroke-width="3.4" stroke-linecap="round" />
+                <path d="M28 47 C28 39, 34 37, 40 37 C46 37, 52 39, 52 47" stroke="#f5dc91" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="29" cy="16" r="1.8" fill="#f5dc91" />
+                <circle cx="51" cy="16" r="1.8" fill="#f5dc91" />
+                <circle cx="28" cy="49" r="1.8" fill="#f5dc91" />
+                <circle cx="52" cy="49" r="1.8" fill="#f5dc91" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Centerpiece Lotus Wreath Crest (অলভিয়া ও সুদীপ্ত) -->
+          <div class="crest-container">
+            <svg class="crest-svg" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="crestGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#8b1425" stop-opacity="0.95" />
+                  <stop offset="72%" stop-color="#5d0a17" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#43060f" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="170" cy="170" r="142" fill="url(#crestGlow)" />
+              <circle cx="170" cy="170" r="136" stroke="#edd082" stroke-width="1.8" />
+              <circle cx="170" cy="170" r="127" stroke="#c99d3b" stroke-width="1" stroke-dasharray="3 4" />
+              <circle cx="170" cy="170" r="114" stroke="#edd082" stroke-width="1.2" opacity="0.7" />
+
+              <!-- 16 Lotus Petals around Ring -->
+              <g id="lotus-ring" stroke="#edd082" stroke-width="1.1" fill="rgba(237, 208, 130, 0.14)">
+                <path d="M170 20 C177 30, 178 40, 170 46 C162 40, 163 30, 170 20 Z" />
+              </g>
+              <use href="#lotus-ring" transform="rotate(22.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(45 170 170)" />
+              <use href="#lotus-ring" transform="rotate(67.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(90 170 170)" />
+              <use href="#lotus-ring" transform="rotate(112.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(135 170 170)" />
+              <use href="#lotus-ring" transform="rotate(157.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(180 170 170)" />
+              <use href="#lotus-ring" transform="rotate(202.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(225 170 170)" />
+              <use href="#lotus-ring" transform="rotate(247.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(270 170 170)" />
+              <use href="#lotus-ring" transform="rotate(292.5 170 170)" />
+              <use href="#lotus-ring" transform="rotate(315 170 170)" />
+              <use href="#lotus-ring" transform="rotate(337.5 170 170)" />
+
+              <!-- Top & Bottom Crown Lotus Blooms -->
+              <g transform="translate(170, 32)" stroke="#f5dc91" stroke-width="1.2" fill="#8b1425">
+                <path d="M0 -18 C7 -10, 7 2, 0 8 C-7 2, -7 -10, 0 -18 Z" fill="#c99d3b" fill-opacity="0.45" />
+                <path d="M-4 -8 C-14 -14, -22 -4, -14 6 C-8 9, -2 6, 0 4 Z" />
+                <path d="M4 -8 C14 -14, 22 -4, 14 6 C8 9, 2 6, 0 4 Z" />
+              </g>
+              <g transform="translate(170, 308) scale(1, -1)" stroke="#f5dc91" stroke-width="1.2" fill="#8b1425">
+                <path d="M0 -18 C7 -10, 7 2, 0 8 C-7 2, -7 -10, 0 -18 Z" fill="#c99d3b" fill-opacity="0.45" />
+                <path d="M-4 -8 C-14 -14, -22 -4, -14 6 C-8 9, -2 6, 0 4 Z" />
+                <path d="M4 -8 C14 -14, 22 -4, 14 6 C8 9, 2 6, 0 4 Z" />
+              </g>
+            </svg>
+
+            <div class="crest-names">
+              <div class="crest-bn-name">অলভিয়া</div>
+              <!-- Traditional Gathchhora / Wedding Knot -->
+              <svg class="crest-knot" width="88" height="32" viewBox="0 0 96 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 10 C22 10, 34 15, 48 18 C62 21, 74 26, 88 26" stroke="#f5dc91" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M8 26 C22 26, 34 21, 48 18 C62 15, 74 10, 88 10" stroke="#edd082" stroke-width="2.2" stroke-linecap="round" />
+                <ellipse cx="48" cy="18" rx="8" ry="5.5" fill="#731020" stroke="#f5dc91" stroke-width="2" />
+                <path d="M44 23 L40 34 M52 23 L56 34" stroke="#edd082" stroke-width="1.6" stroke-linecap="round" />
+                <circle cx="8" cy="10" r="2" fill="#f5dc91" />
+                <circle cx="88" cy="10" r="2" fill="#f5dc91" />
+                <circle cx="8" cy="26" r="2" fill="#f5dc91" />
+                <circle cx="88" cy="26" r="2" fill="#f5dc91" />
+              </svg>
+              <div class="crest-bn-name">সুদীপ্ত</div>
+              <div class="crest-en-sub">Olivia &amp; Sudipta</div>
+            </div>
+          </div>
+
+          <!-- শুভবিবাহ Calligraphic Section -->
+          <div class="shubho-section">
+            <!-- Delicate Golden Butterfly -->
+            <svg width="46" height="34" viewBox="0 0 56 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M28 18 C20 4, 4 2, 6 16 C8 25, 20 24, 28 21 Z" fill="rgba(245,220,145,0.28)" stroke="#f5dc91" stroke-width="1.4" />
+              <path d="M28 18 C36 4, 52 2, 50 16 C48 25, 36 24, 28 21 Z" fill="rgba(245,220,145,0.28)" stroke="#f5dc91" stroke-width="1.4" />
+              <path d="M28 22 C20 24, 10 34, 16 38 C22 41, 27 32, 28 24 Z" fill="rgba(201,157,59,0.35)" stroke="#edd082" stroke-width="1.2" />
+              <path d="M28 22 C36 24, 46 34, 40 38 C34 41, 29 32, 28 24 Z" fill="rgba(201,157,59,0.35)" stroke="#edd082" stroke-width="1.2" />
+              <line x1="28" y1="12" x2="28" y2="33" stroke="#fff4d6" stroke-width="2" stroke-linecap="round" />
+              <path d="M28 12 C25 7, 22 6, 20 7 M28 12 C31 7, 34 6, 36 7" stroke="#f5dc91" stroke-width="1" stroke-linecap="round" />
+            </svg>
+
+            <div class="shubho-banner">
+              <!-- Left Mini Prajapati -->
+              <svg width="26" height="38" viewBox="0 0 28 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="14" cy="7" r="2.6" fill="#edd082" />
+                <path d="M7 9 C7 14, 11 16, 14 16 C17 16, 21 14, 21 9" stroke="#edd082" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="14" y1="12" x2="14" y2="23" stroke="#edd082" stroke-width="2.2" />
+                <path d="M7 28 C7 23, 11 21, 14 21 C17 21, 21 23, 21 28" stroke="#edd082" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="9" y1="28" x2="9" y2="37" stroke="#c99d3b" stroke-width="1" />
+                <line x1="14" y1="24" x2="14" y2="40" stroke="#c99d3b" stroke-width="1" />
+                <line x1="19" y1="28" x2="19" y2="37" stroke="#c99d3b" stroke-width="1" />
+              </svg>
+
+              <h1 class="shubho-title">শুভবিবাহ</h1>
+
+              <!-- Right Mini Prajapati -->
+              <svg width="26" height="38" viewBox="0 0 28 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="14" cy="7" r="2.6" fill="#edd082" />
+                <path d="M7 9 C7 14, 11 16, 14 16 C17 16, 21 14, 21 9" stroke="#edd082" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="14" y1="12" x2="14" y2="23" stroke="#edd082" stroke-width="2.2" />
+                <path d="M7 28 C7 23, 11 21, 14 21 C17 21, 21 23, 21 28" stroke="#edd082" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="9" y1="28" x2="9" y2="37" stroke="#c99d3b" stroke-width="1" />
+                <line x1="14" y1="24" x2="14" y2="40" stroke="#c99d3b" stroke-width="1" />
+                <line x1="19" y1="28" x2="19" y2="37" stroke="#c99d3b" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Date Bar -->
+          <div class="cover-date-pill">
+            <div class="cover-date-bn">৩রা ফাল্গুন, ১৪৩৩ &bull; ১৬ই ফেব্রুয়ারী, ২০২৭ (মঙ্গলবার)</div>
+            <div class="cover-date-en">Tuesday, 16th February 2027 &bull; Hooghly, West Bengal</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         CARD 2: BENGALI INVITATION (পরিচিতি • স্মারকলিপি • পত্র)
+         ============================================================ -->
+    <section class="card-wrapper" data-card="bengali">
+      <div class="card-caption">Card II &bull; Bengali Invitation (বাংলা নিমন্ত্রণপত্র)</div>
+      <article class="wedding-card card-ivory" id="card-bengali">
+        <div class="paper-texture"></div>
+
+        <!-- Crimson & Gold Jamdani Border Frame -->
+        <svg class="frame-svg" viewBox="0 0 640 905" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="16" y="16" width="608" height="873" rx="6" stroke="#731020" stroke-width="2.2" />
+          <rect x="23" y="23" width="594" height="859" rx="4" stroke="#c99d3b" stroke-width="1.3" />
+          <rect x="29" y="29" width="582" height="847" rx="3" stroke="#731020" stroke-width="0.9" stroke-dasharray="5 3" />
+
+          <!-- Corner Lotus Kalka -->
+          <g id="ivory-corner" stroke="#731020" stroke-width="1.3" fill="rgba(201,157,59,0.20)">
+            <path d="M29 68 C29 43, 43 29, 68 29 C57 41, 51 52, 43 52 C43 61, 37 68, 29 68 Z" />
+            <path d="M35 35 C48 35, 57 44, 57 56 C48 56, 41 48, 35 35 Z" fill="rgba(115,16,32,0.12)" />
+            <circle cx="74" cy="35" r="2" fill="#c99d3b" stroke="none" />
+            <circle cx="35" cy="74" r="2" fill="#c99d3b" stroke="none" />
+          </g>
+          <use href="#ivory-corner" transform="translate(640,0) scale(-1,1)" />
+          <use href="#ivory-corner" transform="translate(0,905) scale(1,-1)" />
+          <use href="#ivory-corner" transform="translate(640,905) scale(-1,-1)" />
+        </svg>
+
+        <div class="bengali-inner">
+          <!-- SECTION 1: পরিচিতি -->
+          <div>
+            <div class="bn-section-heading">
+              <svg width="34" height="14" viewBox="0 0 34 14" fill="none" aria-hidden="true">
+                <path d="M2 7 H28 M24 3 L30 7 L24 11" stroke="#c99d3b" stroke-width="1.4" stroke-linecap="round" />
+                <circle cx="5" cy="7" r="2.2" fill="#731020" />
+              </svg>
+              <h2>॥ পরিচিতি ॥</h2>
+              <svg width="34" height="14" viewBox="0 0 34 14" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
+                <path d="M2 7 H28 M24 3 L30 7 L24 11" stroke="#c99d3b" stroke-width="1.4" stroke-linecap="round" />
+                <circle cx="5" cy="7" r="2.2" fill="#731020" />
+              </svg>
+            </div>
+
+            <div class="parichiti-grid">
+              <!-- Bride's Family -->
+              <table class="parichiti-table">
+                <tr class="highlight-name">
+                  <td class="lbl">পাত্রী</td><td class="sep">:</td>
+                  <td class="val">কল্যাণীয়া অলভিয়া</td>
+                </tr>
+                <tr>
+                  <td class="lbl">পিতা</td><td class="sep">:</td>
+                  <td class="val">শ্রী মানস রায়</td>
+                </tr>
+                <tr>
+                  <td class="lbl">মাতা</td><td class="sep">:</td>
+                  <td class="val">শ্রীমতী বৈশাখী রায়</td>
+                </tr>
+                <tr>
+                  <td class="lbl">দাদা</td><td class="sep">:</td>
+                  <td class="val">শ্রী সোমনাথ রায়</td>
+                </tr>
+                <tr>
+                  <td class="lbl">নিবাস</td><td class="sep">:</td>
+                  <td class="val">ভেউটিয়া, জষাড়,<br />পুরশুড়া, হুগলী<br />পিন - ৭১২৪১৫</td>
+                </tr>
+              </table>
+
+              <!-- Center Prajapati with Hanging Drop Tassels -->
+              <div class="parichiti-center-motif">
+                <svg width="38" height="118" viewBox="0 0 42 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="21" cy="8" r="3.5" fill="#731020" />
+                  <path d="M11 11 C11 18, 16 20, 21 20 C26 20, 31 18, 31 11" stroke="#731020" stroke-width="3" stroke-linecap="round" />
+                  <line x1="21" y1="15" x2="21" y2="30" stroke="#731020" stroke-width="3" />
+                  <path d="M11 38 C11 31, 16 29, 21 29 C26 29, 31 31, 31 38" stroke="#731020" stroke-width="3" stroke-linecap="round" />
+                  <!-- 5 Hanging Strings -->
+                  <line x1="11" y1="42" x2="11" y2="86" stroke="#c99d3b" stroke-width="1.2" />
+                  <line x1="16" y1="40" x2="16" y2="100" stroke="#731020" stroke-width="1.2" />
+                  <line x1="21" y1="36" x2="21" y2="114" stroke="#c99d3b" stroke-width="1.4" />
+                  <line x1="26" y1="40" x2="26" y2="100" stroke="#731020" stroke-width="1.2" />
+                  <line x1="31" y1="42" x2="31" y2="86" stroke="#c99d3b" stroke-width="1.2" />
+                  <circle cx="11" cy="88" r="2.3" fill="#731020" />
+                  <circle cx="16" cy="102" r="2.3" fill="#c99d3b" />
+                  <circle cx="21" cy="116" r="2.8" fill="#731020" />
+                  <circle cx="26" cy="102" r="2.3" fill="#c99d3b" />
+                  <circle cx="31" cy="88" r="2.3" fill="#731020" />
+                </svg>
+              </div>
+
+              <!-- Groom's Family -->
+              <table class="parichiti-table">
+                <tr class="highlight-name">
+                  <td class="lbl">পাত্র</td><td class="sep">:</td>
+                  <td class="val">কল্যাণীয় সুদীপ্ত</td>
+                </tr>
+                <tr>
+                  <td class="lbl">পিতা</td><td class="sep">:</td>
+                  <td class="val">শ্রী সুনীল পাল</td>
+                </tr>
+                <tr>
+                  <td class="lbl">মাতা</td><td class="sep">:</td>
+                  <td class="val">শ্রীমতী সাথী পাল</td>
+                </tr>
+                <tr>
+                  <td class="lbl">দাদা</td><td class="sep">:</td>
+                  <td class="val">শ্রী সুব্রত পাল</td>
+                </tr>
+                <tr>
+                  <td class="lbl">নিবাস</td><td class="sep">:</td>
+                  <td class="val">মোহনপুর, হাটবসন্তপুর,<br />আরামবাগ, হুগলী<br />পিন - ৭১২৪১৩</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- SECTION 2: স্মারকলিপি -->
+            <div class="smarak-box">
+              <div class="bn-section-heading" style="margin-bottom: 4px;">
+                <!-- Conch Shell (শঙ্খ) -->
+                <svg width="28" height="18" viewBox="0 0 32 20" fill="none" aria-hidden="true">
+                  <path d="M4 11 C8 4, 18 3, 27 8 C29 9, 29 12, 27 13 C18 17, 9 16, 4 11 Z" fill="rgba(201,157,59,0.28)" stroke="#731020" stroke-width="1.3" />
+                  <path d="M12 6 C14 9, 14 12, 12 15 M17 5.5 C19 9, 19 12, 17 15.5 M22 7 C23.5 9.5, 23.5 11.5, 22 14" stroke="#731020" stroke-width="1" />
+                </svg>
+                <h2 style="font-size: 18px;">॥ স্মারকলিপি ॥</h2>
+                <svg width="28" height="18" viewBox="0 0 32 20" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
+                  <path d="M4 11 C8 4, 18 3, 27 8 C29 9, 29 12, 27 13 C18 17, 9 16, 4 11 Z" fill="rgba(201,157,59,0.28)" stroke="#731020" stroke-width="1.3" />
+                  <path d="M12 6 C14 9, 14 12, 12 15 M17 5.5 C19 9, 19 12, 17 15.5 M22 7 C23.5 9.5, 23.5 11.5, 22 14" stroke="#731020" stroke-width="1" />
+                </svg>
+              </div>
+              <table class="smarak-table">
+                <tr>
+                  <td class="lbl">শুভবিবাহ</td><td class="sep">:</td>
+                  <td class="val">৩রা ফাল্গুন, ১৪৩৩ (ইং ১৬ই ফেব্রুয়ারী, ২০২৭) মঙ্গলবার</td>
+                </tr>
+                <tr>
+                  <td class="lbl">বিবাহবাসর</td><td class="sep">:</td>
+                  <td class="val">“মদীয় বাসভবন”, ভেউটিয়া, জষাড়, পুরশুড়া, হুগলী, পিন - ৭১২৪১৫</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- SECTION 3: শ্রীশ্রী প্রজাপতয়ে নমঃ + INVITATION LETTER -->
+          <div>
+            <div class="sacred-divider">
+              <!-- Small Butterfly Left -->
+              <svg width="22" height="17" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+                <path d="M14 9 C9 1, 1 1, 3 9 C4 14, 10 13, 14 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.1" />
+                <path d="M14 9 C19 1, 27 1, 25 9 C24 14, 18 13, 14 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.1" />
+                <path d="M14 12 C9 13, 5 18, 8 20 C11 21, 13 17, 14 13 Z" fill="rgba(115,16,32,0.18)" stroke="#731020" stroke-width="1" />
+                <path d="M14 12 C19 13, 23 18, 20 20 C17 21, 15 17, 14 13 Z" fill="rgba(115,16,32,0.18)" stroke="#731020" stroke-width="1" />
+                <line x1="14" y1="6" x2="14" y2="18" stroke="#731020" stroke-width="1.3" />
+              </svg>
+              <span>॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</span>
+              <svg width="22" height="17" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+                <path d="M14 9 C9 1, 1 1, 3 9 C4 14, 10 13, 14 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.1" />
+                <path d="M14 9 C19 1, 27 1, 25 9 C24 14, 18 13, 14 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.1" />
+                <path d="M14 12 C9 13, 5 18, 8 20 C11 21, 13 17, 14 13 Z" fill="rgba(115,16,32,0.18)" stroke="#731020" stroke-width="1" />
+                <path d="M14 12 C19 13, 23 18, 20 20 C17 21, 15 17, 14 13 Z" fill="rgba(115,16,32,0.18)" stroke="#731020" stroke-width="1" />
+                <line x1="14" y1="6" x2="14" y2="18" stroke="#731020" stroke-width="1.3" />
+              </svg>
+            </div>
+
+            <div class="letter-body">
+              <div class="letter-salutation">সবিনয় নিবেদন,</div>
+              <div class="letter-subsal">মহাশয় / মহাশয়া,</div>
+              <p class="letter-para">
+                আলোকের ঝর্ণাধারার সাথে বেজে উঠবে শঙ্খ, ছড়িয়ে পড়বে উলুধ্বনি, সানাইয়ে বাজবে মিলনের সুর, পবিত্র বেদমন্ত্র <span class="letter-mantra">“যদিদং হৃদয়ং মমঃ, তদিদং হৃদয়ং তবঃ”</span> উচ্চারণে ও অগ্নিদেবতাকে সাক্ষী করে আগামী <strong>৩রা ফাল্গুন, ১৪৩৩ (ইং ১৬ই ফেব্রুয়ারী, ২০২৭) মঙ্গলবার</strong> আমাদের কন্যা <strong>কল্যাণীয়া অলভিয়া</strong>-র সহিত মোহনপুর, আরামবাগ, হুগলী নিবাসী শ্রী সুনীল পাল মহাশয় ও শ্রীমতী সাথী পাল মহাশয়ার পুত্র <strong>কল্যাণীয় সুদীপ্ত</strong>-র শুভপরিণয় সুসম্পন্ন হইবে।
+              </p>
+              <p class="letter-para">
+                তদুপলক্ষে উক্ত দিবসে সন্ধ্যায় আপনি/আপনারা উল্লেখিত স্থানে আয়োজিত প্রীতিভোজ অনুষ্ঠানে উপস্থিত থাকিয়া নবদম্পতিকে আশীর্বাদ দানে বাধিত করিবেন।
+              </p>
+              <div class="letter-closing">পত্রদ্বারা নিমন্ত্রণের ত্রুটি মার্জনীয়। &nbsp;&nbsp; ইতি –</div>
+            </div>
+          </div>
+
+          <!-- SECTION 4: FOOTER (যোগাযোগ + পালকি + বিনীত/বিনীতা) -->
+          <div class="bn-footer">
+            <div class="bn-contact">
+              <div class="f-head">যোগাযোগ :-</div>
+              <div>৯৫৬৪৬৯০৩৪০</div>
+              <div>৮৯৫৭৯৫৬০২৯</div>
+            </div>
+
+            <!-- Traditional Palki with Bearers SVG -->
+            <div class="bn-palki">
+              <svg width="136" height="52" viewBox="0 0 150 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Palki Motif">
+                <!-- Carrying Pole -->
+                <path d="M8 29 Q75 24 142 29" stroke="#731020" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Palanquin Canopy & Cabin -->
+                <path d="M48 16 C56 7, 94 7, 102 16 L106 20 L44 20 Z" fill="#c99d3b" stroke="#731020" stroke-width="1.3" />
+                <path d="M50 20 H100 V39 H50 Z" fill="rgba(115,16,32,0.12)" stroke="#731020" stroke-width="1.5" />
+                <!-- Curtains & Window -->
+                <path d="M62 20 C62 27, 56 32, 50 32 M88 20 C88 27, 94 32, 100 32" stroke="#731020" stroke-width="1.2" />
+                <circle cx="75" cy="10" r="2.2" fill="#731020" />
+                <line x1="46" y1="39" x2="104" y2="39" stroke="#731020" stroke-width="2" />
+                <!-- Front & Back Bearers (Stylized Heritage Silhouettes) -->
+                <g fill="#731020">
+                  <!-- Left Bearer 1 -->
+                  <circle cx="19" cy="19" r="3" />
+                  <path d="M19 22 L19 36 L14 48 M19 36 L24 48 M19 25 L14 29 M19 25 L24 28" stroke="#731020" stroke-width="2" stroke-linecap="round" />
+                  <!-- Left Bearer 2 -->
+                  <circle cx="34" cy="19" r="3" />
+                  <path d="M34 22 L34 36 L29 48 M34 36 L39 48 M34 25 L29 29 M34 25 L39 28" stroke="#731020" stroke-width="2" stroke-linecap="round" />
+                  <!-- Right Bearer 1 -->
+                  <circle cx="116" cy="19" r="3" />
+                  <path d="M116 22 L116 36 L111 48 M116 36 L121 48 M116 25 L111 28 M116 25 L121 29" stroke="#731020" stroke-width="2" stroke-linecap="round" />
+                  <!-- Right Bearer 2 -->
+                  <circle cx="131" cy="19" r="3" />
+                  <path d="M131 22 L131 36 L126 48 M131 36 L136 48 M131 25 L126 28 M131 25 L136 29" stroke="#731020" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <line x1="8" y1="51" x2="142" y2="51" stroke="#c99d3b" stroke-width="1" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+
+            <div class="bn-sign">
+              <div class="f-head">বিনীত / বিনীতা</div>
+              <div>শ্রী মানস রায়</div>
+              <div>শ্রীমতী বৈশাখী রায়</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         CARD 3: ENGLISH INVITATION (Wedding Ceremony)
+         ============================================================ -->
+    <section class="card-wrapper" data-card="english">
+      <div class="card-caption">Card III &bull; English Invitation</div>
+      <article class="wedding-card card-ivory" id="card-english">
+        <div class="paper-texture"></div>
+
+        <!-- Matching Royal Gold & Crimson Frame -->
+        <svg class="frame-svg" viewBox="0 0 640 905" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="16" y="16" width="608" height="873" rx="6" stroke="#731020" stroke-width="2.2" />
+          <rect x="23" y="23" width="594" height="859" rx="4" stroke="#c99d3b" stroke-width="1.3" />
+          <rect x="29" y="29" width="582" height="847" rx="3" stroke="#731020" stroke-width="0.9" stroke-dasharray="5 3" />
+          <use href="#ivory-corner" />
+          <use href="#ivory-corner" transform="translate(640,0) scale(-1,1)" />
+          <use href="#ivory-corner" transform="translate(0,905) scale(1,-1)" />
+          <use href="#ivory-corner" transform="translate(640,905) scale(-1,-1)" />
+        </svg>
+
+        <div class="english-inner">
+          <!-- Top Invocation & Prajapati -->
+          <div class="en-top">
+            <div class="en-mantra">|| Shree Shree Prajapataye Namah ||</div>
+
+            <svg width="64" height="44" viewBox="0 0 72 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Prajapati Motif">
+              <line x1="11" y1="8" x2="11" y2="40" stroke="#731020" stroke-width="2" />
+              <line x1="15" y1="8" x2="15" y2="40" stroke="#c99d3b" stroke-width="1.2" />
+              <line x1="57" y1="8" x2="57" y2="40" stroke="#c99d3b" stroke-width="1.2" />
+              <line x1="61" y1="8" x2="61" y2="40" stroke="#731020" stroke-width="2" />
+              <circle cx="36" cy="10" r="3.6" fill="#731020" />
+              <path d="M26 13 C26 20, 31 22, 36 22 C41 22, 46 20, 46 13" stroke="#731020" stroke-width="3" stroke-linecap="round" />
+              <line x1="36" y1="16" x2="36" y2="32" stroke="#731020" stroke-width="3" />
+              <path d="M26 39 C26 32, 31 30, 36 30 C41 30, 46 32, 46 39" stroke="#731020" stroke-width="3" stroke-linecap="round" />
+            </svg>
+
+            <div class="en-parents">Mr. Manas Roy &amp; Mrs. Baisakhi Roy</div>
+            <div class="en-request">
+              cordially request the pleasure of your gracious presence and blessing on the auspicious occasion of the
+            </div>
+            <div class="en-ceremony-title">Wedding Ceremony</div>
+            <div class="en-of-daughter">of their daughter</div>
+          </div>
+
+          <!-- Center Names Flanked by Shehnai & Tabla -->
+          <div class="en-couple-stage">
+            <!-- Left Shehnai & Tabla -->
+            <svg width="86" height="86" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Shehnai -->
+              <path d="M68 14 L30 50 L24 44 L65 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.4" />
+              <path d="M26 42 C20 46, 17 50, 22 55 C27 60, 31 57, 35 51 Z" fill="#c99d3b" stroke="#731020" stroke-width="1.3" />
+              <path d="M58 20 C65 23, 66 29, 62 34 M52 26 C57 29, 58 33, 55 37" stroke="#c99d3b" stroke-width="1.1" stroke-linecap="round" />
+              <!-- Left Tabla -->
+              <ellipse cx="32" cy="64" rx="14" ry="8" fill="#f7eedc" stroke="#731020" stroke-width="1.5" />
+              <path d="M18 64 C18 79, 25 83, 32 83 C39 83, 46 79, 46 64" fill="rgba(115,16,32,0.14)" stroke="#731020" stroke-width="1.5" />
+              <circle cx="32" cy="64" r="4" fill="#731020" />
+              <path d="M22 69 L26 81 M32 71 L32 83 M42 69 L38 81" stroke="#c99d3b" stroke-width="1.1" />
+              <!-- Right Tabla (Daya) -->
+              <ellipse cx="60" cy="66" rx="11" ry="6.5" fill="#f7eedc" stroke="#731020" stroke-width="1.4" />
+              <path d="M49 66 C49 79, 54 82, 60 82 C66 82, 71 79, 71 66" fill="rgba(201,157,59,0.22)" stroke="#731020" stroke-width="1.4" />
+              <circle cx="60" cy="66" r="3" fill="#731020" />
+            </svg>
+
+            <div class="en-names-col">
+              <div class="en-script-name">Olivia</div>
+              <div class="en-with">with</div>
+              <div class="en-script-name">Sudipta</div>
+              <div class="en-groom-parents">(Son of Mr. Sunil Pal &amp; Mrs. Sathi Pal)</div>
+            </div>
+
+            <!-- Right Shehnai & Tabla (Mirrored) -->
+            <svg width="86" height="86" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform: scaleX(-1);">
+              <path d="M68 14 L30 50 L24 44 L65 11 Z" fill="rgba(201,157,59,0.35)" stroke="#731020" stroke-width="1.4" />
+              <path d="M26 42 C20 46, 17 50, 22 55 C27 60, 31 57, 35 51 Z" fill="#c99d3b" stroke="#731020" stroke-width="1.3" />
+              <path d="M58 20 C65 23, 66 29, 62 34 M52 26 C57 29, 58 33, 55 37" stroke="#c99d3b" stroke-width="1.1" stroke-linecap="round" />
+              <ellipse cx="32" cy="64" rx="14" ry="8" fill="#f7eedc" stroke="#731020" stroke-width="1.5" />
+              <path d="M18 64 C18 79, 25 83, 32 83 C39 83, 46 79, 46 64" fill="rgba(115,16,32,0.14)" stroke="#731020" stroke-width="1.5" />
+              <circle cx="32" cy="64" r="4" fill="#731020" />
+              <path d="M22 69 L26 81 M32 71 L32 83 M42 69 L38 81" stroke="#c99d3b" stroke-width="1.1" />
+              <ellipse cx="60" cy="66" rx="11" ry="6.5" fill="#f7eedc" stroke="#731020" stroke-width="1.4" />
+              <path d="M49 66 C49 79, 54 82, 60 82 C66 82, 71 79, 71 66" fill="rgba(201,157,59,0.22)" stroke="#731020" stroke-width="1.4" />
+              <circle cx="60" cy="66" r="3" fill="#731020" />
+            </svg>
+          </div>
+
+          <!-- Date & Venue Details -->
+          <div class="en-details-box">
+            <div class="en-on">ON</div>
+            <div class="en-date">TUESDAY, 16TH FEBRUARY, 2027 EVENING</div>
+            <div class="en-at">at</div>
+            <div class="en-venue">“OWN RESIDENCE”</div>
+            <div class="en-address-sub">Bheutia, Jashar, Pursurah, Hooghly &ndash; 712415</div>
+          </div>
+
+          <!-- Traditional Wedding Knot (Gathchhora) -->
+          <svg width="112" height="44" viewBox="0 0 120 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 10 C28 10, 44 18, 60 22 C76 26, 92 34, 110 34" stroke="#731020" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M10 34 C28 34, 44 26, 60 22 C76 18, 92 10, 110 10" stroke="#c99d3b" stroke-width="2.4" stroke-linecap="round" />
+            <ellipse cx="60" cy="22" rx="10" ry="7" fill="#fdf8ee" stroke="#731020" stroke-width="2" />
+            <circle cx="60" cy="22" r="3" fill="#c99d3b" />
+            <path d="M54 28 L47 43 M66 28 L73 43 M60 29 L60 45" stroke="#731020" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+
+          <!-- Footer -->
+          <div class="en-footer">
+            <div class="en-contact">
+              <div class="c-lbl">Contact No. :-</div>
+              <div>8957956029</div>
+              <div>9564690340</div>
+            </div>
+            <div class="en-regards">
+              With Warm Regards,
+              <strong>Roy Family</strong>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    function setView(mode) {
+      const buttons = document.querySelectorAll('.toolbar .btn[data-view]');
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === mode));
+
+      const cards = document.querySelectorAll('.card-wrapper');
+      cards.forEach(card => {
+        if (mode === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.toggle('hidden', card.dataset.card !== mode);
+        }
+      });
+    }
+
+    // Scale cards gracefully on narrow mobile viewports
+    function fitCards() {
+      const cards = document.querySelectorAll('.wedding-card');
+      const avail = window.innerWidth - 32;
+      const scale = avail < 640 ? avail / 640 : 1;
+      cards.forEach(c => {
+        if (scale < 1) {
+          c.style.transform = `scale(${scale})`;
+          c.style.marginBottom = `-${905 * (1 - scale)}px`;
+        } else {
+          c.style.transform = '';
+          c.style.marginBottom = '';
+        }
+      });
+    }
+    const params = new URLSearchParams(window.location.search);
+    const exportTarget = params.get('export');
+    if (exportTarget && ['cover', 'bengali', 'english'].includes(exportTarget)) {
+      document.body.classList.add('export-mode');
+      setView(exportTarget);
+    } else {
+      window.addEventListener('resize', fitCards);
+      fitCards();
+    }
+  </script>
+</body>
+</html>
