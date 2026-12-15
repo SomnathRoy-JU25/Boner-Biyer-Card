@@ -7,7 +7,7 @@ Once hosted online, you get a clean link (like `https://olivia-sudipta-wedding.n
 1. Go to **https://app.netlify.com/drop** in your browser.
 2. Drag and drop the **`Boner Biyer Card`** folder (or a folder containing `index.html`) onto the page.
 3. Netlify immediately gives you a live HTTPS link you can share with all your guests!
-   - **Tip:** You can share the normal link (`https://your-site.netlify.app`) for English-first with the `বাংলা` toggle at the top, or share `https://your-site.netlify.app/?lang=bn` directly with relatives who prefer Bengali!
+   - **Tip:** By default the invitation loads in **Bengali (`বাংলা`)** with a top switcher for **English**. If you want to send an English-first link to certain friends, share `https://your-site.netlify.app/?lang=en`.
 
 ## Option 2: Free Forever with Custom Name (GitHub Pages)
 1. Create a free repository on GitHub (e.g., `olivia-sudipta-wedding`).

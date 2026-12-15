@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1044,7 +1044,7 @@
     }
   </style>
 </head>
-<body class="lang-en">
+<body class="lang-bn">
 
   <!-- Gentle Falling Golden Petals Canvas -->
   <canvas id="petalCanvas"></canvas>
@@ -1055,18 +1055,18 @@
   <div id="envelopeOverlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Envelope">
     <div class="envelope-card">
       <div class="env-invocation">॥ শ্রীশ্রী প্রজাপতয়ে নমঃ ॥</div>
-      <div class="env-to">Roy Family Cordially Invites You</div>
+      <div class="env-to bn">রায় পরিবারের পক্ষ থেকে সাদর আমন্ত্রণ</div>
 
       <div class="env-couple-bn">অলভিয়া ও সুদীপ্ত</div>
       <div class="env-couple-en">Olivia &amp; Sudipta</div>
 
-      <button class="wax-seal-btn" id="openInviteBtn" aria-label="Tap to open wedding invitation">
+      <button class="wax-seal-btn" id="openInviteBtn" aria-label="আমন্ত্রণপত্র খুলুন / Tap to open wedding invitation">
         <span class="wax-seal-bn">শুভবিবাহ</span>
-        <span class="wax-seal-sub">Tap to Open</span>
+        <span class="wax-seal-sub bn" style="letter-spacing:0.4px; font-size:11px;">খুলতে স্পর্শ করুন</span>
       </button>
 
-      <div class="env-hint bn">আমন্ত্রণপত্র খুলতে স্বর্ণমোহরে স্পর্শ করুন ✨</div>
-      <div class="env-date">Tuesday, 16th February 2027 &bull; ৩রা ফাল্গুন, ১৪৩৩</div>
+      <div class="env-hint bn">আমন্ত্রণপত্র খুলতে স্বর্ণমোহরে স্পর্শ করুন ✨ <span style="display:block; font-size:13px; opacity:0.8; margin-top:2px;">(Tap to Open Invitation)</span></div>
+      <div class="env-date">৩রা ফাল্গুন, ১৪৩৩ &bull; Tuesday, 16th February 2027</div>
     </div>
   </div>
 
@@ -1078,8 +1078,8 @@
       <div class="brand-mini">অলভিয়া ❤️ সুদীপ্ত</div>
       <div class="controls-group">
         <div class="pill-switch" role="group" aria-label="Language Switch">
-          <button id="btnLangEn" class="active" onclick="setLang('en')">English</button>
-          <button id="btnLangBn" onclick="setLang('bn')">বাংলা</button>
+          <button id="btnLangBn" class="active" onclick="setLang('bn')">বাংলা</button>
+          <button id="btnLangEn" onclick="setLang('en')">English</button>
         </div>
         <button class="icon-btn" id="musicBtn" onclick="toggleMusic()">🔔 <span id="musicLabel">Music Off</span></button>
         <button class="icon-btn" onclick="shareInvite()">📤 Share</button>
@@ -1768,9 +1768,10 @@
 
     loadSavedWishes();
 
-    // Optional URL params (?lang=bn, ?open=1) for direct sharing or preview
+    // Optional URL params (?lang=en, ?lang=bn, ?open=1) for direct sharing or preview
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('lang') === 'bn') setLang('bn');
+    if (urlParams.get('lang') === 'en') setLang('en');
+    else if (urlParams.get('lang') === 'bn') setLang('bn');
     if (urlParams.get('open') === '1') {
       overlay.classList.add('opened', 'gone');
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
